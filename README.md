@@ -6,7 +6,7 @@ trace. You can also play the MIDI through browser audio.
 
 ## Run
 
-Open `orbit_midi_visualizer.html` in a modern browser. There is no build step or
+Open `index.html` in a modern browser. There is no build step or
 package installation.
 
 An internet connection is needed to load the fonts and JavaScript libraries
@@ -30,6 +30,6 @@ above.
 
 ## Project files
 
-- `orbit_midi_visualizer.html` : page structure and external library references
+- `index.html` : page structure and external library references
 - `orbit_midi_visualizer.css` : layout, colors, and interface styling
 - `orbit_midi_visualizer.js` : MIDI parsing, playback, and canvas visualizations
