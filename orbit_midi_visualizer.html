@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ORBIT — MIDI Visualizer</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="orbit_midi_visualizer.css" />
+  </head>
+  <body>
+    <main>
+      <header class="top">
+        <div class="logo">ORBIT</div>
+        <div class="meta">
+          MIDI MOTION / VISUAL SYSTEM<br />
+          <span id="headerInfo">WAITING FOR INPUT</span>
+        </div>
+      </header>
+
+      <div class="layout">
+        <section class="panel visual" id="visualPanel">
+          <canvas id="scene"></canvas>
+          <div class="overlay">
+            <div class="floating f1" id="f1">
+              SIGNAL / WAITING<br />
+              —<br />
+              IMPORT MIDI TO BEGIN
+            </div>
+            <div class="floating f2" id="f2">
+              NOTE FIELD<br />
+              CH. —<br />
+              VELOCITY —<br />
+              TIME —
+            </div>
+            <div class="floating f4" id="f4">ORBITAL FIELD / STANDBY</div>
+          </div>
+          <div class="event-popups" id="eventPopups" aria-hidden="true"></div>
+          <div class="empty" id="empty">
+            DROP A MIDI FILE<br />
+            OR USE THE IMPORT CONTROL
+          </div>
+        </section>
+
+        <div class="side">
+          <section class="panel mapview">
+            <div class="paneltitle">SIGNAL / SPECTRAL FIELD</div>
+            <canvas id="field"></canvas>
+          </section>
+          <section class="panel ledger">
+            <div class="ledhead">
+              <span>NOTE HISTORY</span>
+            </div>
+            <div class="rows" id="ledger">
+              <div>NOTE</div>
+              <div>TIME</div>
+              <div>PITCH</div>
+            </div>
+          </section>
+        </div>
+
+        <section class="panel roll">
+          <div class="paneltitle">NOTE MATRIX / PITCH × TIME</div>
+          <canvas id="roll"></canvas>
+        </section>
+        <section class="panel strip">
+          <div class="paneltitle">MOTION TRACE / EVENT DENSITY</div>
+          <canvas id="trace"></canvas>
+        </section>
+      </div>
+
+      <div class="controls">
+        <label class="btn upload" for="midiFile">IMPORT MIDI</label>
+        <input
+          class="file"
+          id="midiFile"
+          type="file"
+          accept=".mid,.midi,audio/midi"
+        />
+        <button class="btn primary" id="play" disabled>PLAY</button>
+        <button class="btn" id="stop" disabled>STOP</button>
+        <button class="btn" id="reset" disabled>RESET</button>
+        <label>
+          BLUR
+          <input type="range" id="blur" min="0" max="18" value="5" />
+        </label>
+        <label>
+          INTENSITY
+          <input type="range" id="intensity" min="1" max="10" value="5" />
+        </label>
+        <span class="status" id="status">NO FILE LOADED</span>
+      </div>
+
+      <div class="footer">
+        <span>ORBIT / VISUAL MIDI INTERPRETER</span>
+        <span>LOCAL FILE · NO UPLOAD</span>
+      </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@tonejs/midi@2.0.28/build/Midi.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/tone@15.1.22/build/Tone.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/soundfont-player@0.12.0/dist/soundfont-player.min.js"></script>
+    <script src="orbit_midi_visualizer.js"></script>
+  </body>
+</html>
