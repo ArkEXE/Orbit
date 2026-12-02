@@ -11,7 +11,7 @@
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@300;400;500&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="orbit_midi_visualizer.css" />
+    <link rel="stylesheet" href="css/visualizer.css" />
   </head>
   <body>
     <main>
@@ -23,7 +23,7 @@
         </div>
       </header>
 
-      <div class="layout">
+      <div class="layout" id="dashboardLayout">
         <section class="panel visual" id="visualPanel">
           <canvas id="scene"></canvas>
           <div class="overlay">
@@ -47,22 +47,20 @@
           </div>
         </section>
 
-        <div class="side">
-          <section class="panel mapview">
-            <div class="paneltitle">SIGNAL / SPECTRAL FIELD</div>
-            <canvas id="field"></canvas>
-          </section>
-          <section class="panel ledger">
-            <div class="ledhead">
-              <span>NOTE HISTORY</span>
-            </div>
-            <div class="rows" id="ledger">
-              <div>NOTE</div>
-              <div>TIME</div>
-              <div>PITCH</div>
-            </div>
-          </section>
-        </div>
+        <section class="panel mapview">
+          <div class="paneltitle">SIGNAL / SPECTRAL FIELD</div>
+          <canvas id="field"></canvas>
+        </section>
+        <section class="panel ledger">
+          <div class="ledhead">
+            <span>NOTE HISTORY</span>
+          </div>
+          <div class="rows" id="ledger">
+            <div>NOTE</div>
+            <div>TIME</div>
+            <div>PITCH</div>
+          </div>
+        </section>
 
         <section class="panel roll">
           <div class="paneltitle">NOTE MATRIX / PITCH × TIME</div>
@@ -71,6 +69,44 @@
         <section class="panel strip">
           <div class="paneltitle">MOTION TRACE / EVENT DENSITY</div>
           <canvas id="trace"></canvas>
+        </section>
+        <section class="panel pitch-wheel">
+          <div class="paneltitle">PITCH TOPOLOGY / CIRCLE OF FIFTHS</div>
+          <canvas id="pitchWheel"></canvas>
+        </section>
+        <section class="panel dynamics">
+          <div class="paneltitle">DYNAMICS / VELOCITY CONTOUR</div>
+          <canvas id="dynamics"></canvas>
+        </section>
+        <section class="panel harmonic-analysis" id="harmonicPanel">
+          <div class="paneltitle">HARMONIC ANALYSIS</div>
+          <div class="analysis-readout">
+            <div class="analysis-row">
+              <span>ACTIVE CHORD</span>
+              <strong id="activeChord">—</strong>
+            </div>
+            <div class="analysis-row">
+              <span>INTERVAL VECTOR</span>
+              <strong id="intervalVector">—</strong>
+            </div>
+            <div class="analysis-row">
+              <span>REGISTER SPREAD</span>
+              <strong id="registerSpread">—</strong>
+            </div>
+            <div class="register-track" aria-hidden="true">
+              <div class="register-range" id="registerRange"></div>
+            </div>
+          </div>
+        </section>
+        <section class="panel keybed">
+          <div class="paneltitle">KEYBED / ACTIVE VOICING</div>
+          <canvas id="keybed"></canvas>
+        </section>
+        <section class="panel channels" id="channelsPanel">
+          <div class="paneltitle">CHANNEL ROUTING / TRACK ACTIVITY</div>
+          <div class="channel-grid" id="channelGrid" aria-live="polite">
+            <span class="channel-empty">IMPORT MIDI TO INSPECT TRACKS</span>
+          </div>
         </section>
       </div>
 
@@ -85,6 +121,7 @@
         <button class="btn primary" id="play" disabled>PLAY</button>
         <button class="btn" id="stop" disabled>STOP</button>
         <button class="btn" id="reset" disabled>RESET</button>
+        <button class="btn" id="resetLayout">RESET LAYOUT</button>
         <label>
           BLUR
           <input type="range" id="blur" min="0" max="18" value="5" />
@@ -105,6 +142,10 @@
     <script src="https://cdn.jsdelivr.net/npm/@tonejs/midi@2.0.28/build/Midi.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/tone@15.1.22/build/Tone.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/soundfont-player@0.12.0/dist/soundfont-player.min.js"></script>
-    <script src="orbit_midi_visualizer.js"></script>
+    <script src="js/state.js"></script>
+    <script src="js/layout.js"></script>
+    <script src="js/audio.js"></script>
+    <script src="js/visualizations.js"></script>
+    <script src="js/main.js"></script>
   </body>
 </html>

@@ -18,9 +18,17 @@ referenced by the page. Audio playback also loads instrument sounds on demand.
 2. Select **PLAY** to hear the MIDI and follow its visualizations.
 3. Use **STOP** to pause and **RESET** to return to the beginning.
 4. Adjust **BLUR** and **INTENSITY** to change the visual presentation.
+5. Drag a panel's **MOVE** handle or resize grip to arrange the dashboard.
+   The grid appears while arranging panels; layouts snap to it and are saved
+   in this browser. A starter layout is applied on the first visit.
+   Select **RESET LAYOUT** to restore the starter arrangement.
+   Keyboard users can focus either handle and use arrow keys.
 
 The note matrix maps pitch vertically and time horizontally. Its playhead follows
 the current visualization or playback time, and active notes are highlighted.
+Additional panels show active harmony, pitch-class relationships, velocity
+contours, and the current keybed voicing. Use **M** and **S** in the track matrix
+to mute or solo parts during playback.
 
 ## Privacy
 
@@ -31,5 +39,9 @@ above.
 ## Project files
 
 - `index.html` : page structure and external library references
-- `orbit_midi_visualizer.css` : layout, colors, and interface styling
-- `orbit_midi_visualizer.js` : MIDI parsing, playback, and canvas visualizations
+- `css/visualizer.css` : layout, colors, and interface styling
+- `js/main.js` : page controls and application startup
+- `js/state.js` : shared state, canvas setup, and common helpers
+- `js/layout.js` : movable and resizable dashboard panels
+- `js/audio.js` : soundfont loading and MIDI playback
+- `js/visualizations.js` : canvas rendering and animation loop
